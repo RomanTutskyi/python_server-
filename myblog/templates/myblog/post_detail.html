@@ -1,0 +1,80 @@
+{% extends 'myblog/base.html' %}
+
+{% block content %}
+<div style="
+    background:white;
+    padding:25px;
+    border-radius:10px;
+">
+
+    {% if post.published_date %}
+        <div style="color:#6a6a6a; margin-bottom:10px;">
+            Опубліковано: {{ post.published_date }}
+        </div>
+    {% else %}
+        <div style="color:#bf1313; margin-bottom:10px;">
+            Чернетка
+        </div>
+    {% endif %}
+
+    <h1 style="margin-top:0;">{{ post.title }}</h1>
+
+    <p style="color:#333; margin-top:15px;">
+        {{ post.text|linebreaksbr }}
+    </p>
+
+    {% if user.is_authenticated %}
+        <div style="margin:20px 0; display:flex; gap:10px;">
+
+            <a href="{% url 'post_edit' pk=post.pk %}"
+               style="padding:10px 15px; background:#007bff; color:white; border-radius:5px; text-decoration:none;">
+                ✏️ Редагувати
+            </a>
+
+            {% if not post.published_date %}
+                <a href="{% url 'post_publish' pk=post.pk %}"
+                   style="padding:10px 15px; background:#28a745; color:white; border-radius:5px; text-decoration:none;">
+                    ✅ Опублікувати
+                </a>
+            {% endif %}
+
+            <a href="{% url 'post_remove' pk=post.pk %}"
+               style="padding:10px 15px; background:#dc3545; color:white; border-radius:5px; text-decoration:none;">
+                🗑 Видалити
+            </a>
+
+        </div>
+    {% endif %}
+
+    <a href="{% url 'add_comment_to_post' pk=post.pk %}"
+       style="
+            display:inline-block;
+            margin-bottom:20px;
+            padding:10px 15px;
+            background:#1f2a36;
+            color:white;
+            border-radius:5px;
+            text-decoration:none;">
+        ➕ Додати коментар
+    </a>
+
+    <hr>
+
+    <h2>Коментарі</h2>
+
+    {% for comment in post.all_comments %}
+        <div style="
+            background:#eef2f6;
+            padding:15px;
+            border-radius:8px;
+            margin-bottom:15px;
+        ">
+            <strong>{{ comment.author }}</strong>
+            <p style="margin:5px 0;">{{ comment.text }}</p>
+            <small style="color:#777;">{{ comment.created_date }}</small>
+        </div>
+    {% empty %}
+        <p>Коментарів поки немає.</p>
+    {% endfor %}
+</div>
+{% endblock %}

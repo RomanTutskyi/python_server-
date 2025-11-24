@@ -1,0 +1,86 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Django Girls Blog</title>
+    <link rel="stylesheet" href="{% static 'css/blog.css' %}">
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f0f2f5;
+        }
+
+        header {
+            background: #1f2a36;
+            color: #fff;
+            padding: 15px 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+        }
+
+        .header-container {
+            width: 90%;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav a, .nav button {
+            color: white;
+            text-decoration: none;
+            margin-left: 15px;
+            font-size: 17px;
+        }
+
+        h1 a {
+            color: white;
+            text-decoration: none;
+        }
+
+        main {
+            max-width: 900px;
+            margin: 30px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        .btn-link {
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+            font-size: 17px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="header-container">
+        <h1><a href="/">Django Girls Blog</a></h1>
+
+        <div class="nav">
+            {% if user.is_authenticated %}
+                <a href="{% url 'post_new' %}">➕ Новий</a>
+                <a href="{% url 'post_draft_list' %}">📝 Чернетки</a>
+
+                <form method="post" action="{% url 'logout' %}" style="display:inline;">
+                    {% csrf_token %}
+                    <button type="submit" class="btn-link">Вийти ({{ user.username }})</button>
+                </form>
+            {% else %}
+                <a href="{% url 'login' %}">🔒 Увійти</a>
+            {% endif %}
+        </div>
+    </div>
+</header>
+
+<main>
+    {% block content %}{% endblock %}
+</main>
+
+</body>
+</html>

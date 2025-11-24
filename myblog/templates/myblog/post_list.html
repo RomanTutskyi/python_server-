@@ -1,0 +1,31 @@
+{% extends 'myblog/base.html' %}
+
+{% block content %}
+<h2 style="margin-bottom: 20px;">Усі пости</h2>
+
+{% for post in posts %}
+    <div style="
+        background:#eef2f6;
+        padding:20px;
+        border-radius:10px;
+        margin-bottom:20px;
+        border-left:5px solid #1f2a36;
+    ">
+        <h2 style="margin:0;">
+            <a href="{% url 'post_detail' pk=post.pk %}"
+               style="text-decoration:none; color:#1f2a36;">
+                {{ post.title }}
+            </a>
+        </h2>
+
+        <p style="color:#444; margin-top:10px;">
+            {{ post.text|linebreaksbr }}
+        </p>
+
+        <a href="{% url 'post_detail' pk=post.pk %}"
+           style="color:#1f2a36; font-weight:bold;">
+            💬 Коментарі: {{ post.all_comments.count }}
+        </a>
+    </div>
+{% endfor %}
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends 'myblog/base.html' %}
+
+{% block content %}
+<h2 style="margin-bottom: 20px;">Чернетки</h2>
+
+{% for post in posts %}
+    <div style="
+        background:#eef2f6;
+        padding:15px;
+        border-radius:10px;
+        margin-bottom:15px;
+        border-left:5px solid #1f2a36;
+    ">
+        <h3>
+            <a href="{% url 'post_detail' pk=post.pk %}"
+               style="text-decoration:none; color:#1f2a36;">
+                {{ post.title }}
+            </a>
+        </h3>
+
+        <p style="color:#444;">
+            {{ post.text|truncatechars:200 }}
+        </p>
+    </div>
+{% empty %}
+    <p>Чернеток поки немає.</p>
+{% endfor %}
+{% endblock %}
